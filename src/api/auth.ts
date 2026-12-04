@@ -2,6 +2,7 @@ import axios from "axios";
 import { api } from "./client";
 import {
   clearCurrentUser,
+  getAuthStateVersion,
   setCurrentUser,
 } from "../composables/useAuthState";
 
@@ -17,9 +18,14 @@ export interface MeResponse {
 }
 
 export const getMe = async (): Promise<MeResponse> => {
+  const authStateVersion = getAuthStateVersion();
   const res = await api.get<{ data: MeResponse }>("/api/users/me");
   const user = res.data.data;
-  setCurrentUser(user);
+
+  if (authStateVersion === getAuthStateVersion()) {
+    setCurrentUser(user);
+  }
+
   return user;
 };
 
@@ -42,4 +48,5 @@ export const logout = async (): Promise<void> => {
 
 export const deleteAccount = async (): Promise<void> => {
   await api.delete("/api/users");
+  clearCurrentUser();
 };
