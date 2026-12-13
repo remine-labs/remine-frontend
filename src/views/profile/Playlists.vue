@@ -193,4 +193,10 @@ onMounted(async () => {
 .playlists .floating-box .add-playlist {
   background-color: var(--bg-surface);
 }
+
+.playlists .add-playlist-modal {
+  .description {
+    margin-bottom: 10px;
+  }
+}
 </style>
