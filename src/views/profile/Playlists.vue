@@ -76,8 +76,7 @@ onMounted(async () => {
           <div
             class="img-box"
             :class="{
-              holder:
-                placeholderImages[item.playlistUrl] ?? !item.thumbnailUrl,
+              holder: placeholderImages[item.playlistUrl] ?? !item.thumbnailUrl,
             }"
             @click="goToPlaylistDetail(item)"
           >
@@ -132,11 +131,13 @@ onMounted(async () => {
             플레이리스트 연동을 위해서는 공개 범위가 최소
             <strong>'일부 허용'</strong>이어야 합니다.
           </p>
-          <input
-            type="text"
-            placeholder="YouTube 플레이리스트 URL을 입력하세요"
-            v-model="playlistUrl"
-          />
+          <div class="input-text">
+            <input
+              type="text"
+              placeholder="YouTube 플레이리스트 URL을 입력하세요"
+              v-model="playlistUrl"
+            />
+          </div>
         </div>
         <div class="footer">
           <div class="btn-box">
