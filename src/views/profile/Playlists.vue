@@ -10,7 +10,7 @@ const router = useRouter();
 
 const playlistUrl = ref("");
 const isAddPlaylistModalOpen = ref(false);
-const playlists = ref<Playlist[]>([]);
+const playlists = ref<Playlist[] | null>(null);
 const placeholderImages = ref<Record<string, boolean>>({});
 
 const handlePlaceholderChange = (
@@ -41,7 +41,7 @@ const fetchPlaylists = async () => {
   try {
     const res = await getPlaylists();
 
-    playlists.value = res.data.data;
+    playlists.value = res.data?.data ?? [];
   } catch (error) {
     console.error(error);
   }
@@ -70,7 +70,22 @@ onMounted(fetchPlaylists);
         <div class="youtube-playlist-box active">재생 목록</div>
       </div>
       <div class="playlists-container">
-        <!-- TODO: playlist 연결된 값 없을 때, 연결해보라며 유도 -->
+        <div v-if="playlists?.length === 0" class="empty-playlists">
+          <h3 class="title">아직 추가된 플레이리스트가 없어요!</h3>
+          <p>
+            ReMine에 유튜브 플레이리스트를 추가하면<br />
+            클릭만으로도 작품을 검색할 수 있어요.
+          </p>
+          <div class="btn-box">
+            <button
+              type="button"
+              class="active-btn"
+              @click="isAddPlaylistModalOpen = true"
+            >
+              추가하기
+            </button>
+          </div>
+        </div>
         <div
           class="playlist-box relative"
           v-for="item in playlists"
@@ -169,6 +184,13 @@ onMounted(fetchPlaylists);
   margin-top: 16px;
 }
 
+.playlists .empty-playlists {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
 .playlists .playlist-box {
   display: flex;
   gap: 8px;
@@ -198,9 +220,18 @@ onMounted(fetchPlaylists);
   background-color: var(--bg-surface);
 }
 
-.playlists .add-playlist-modal {
-  .description {
-    margin-bottom: 10px;
+.playlists {
+  .empty-playlists {
+    margin-top: 30%;
+
+    .title {
+      font-size: var(--font-size-section);
+    }
+  }
+  .add-playlist-modal {
+    .description {
+      margin-bottom: 10px;
+    }
   }
 }
 </style>
