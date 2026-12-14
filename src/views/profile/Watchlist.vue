@@ -12,6 +12,7 @@ import Pagination from "../../components/Pagination.vue";
 
 const router = useRouter();
 const watchlist = ref<Watchlist[]>([]);
+const isWatchlistEmpty = ref(false);
 const isMovieChecked = ref(true);
 const isTvChecked = ref(true);
 const currentPage = ref(1);
@@ -19,6 +20,10 @@ const totalPages = ref(0);
 
 const goToPlaylists = () => {
   router.push("/playlists");
+};
+
+const goToSearch = () => {
+  router.push("/search");
 };
 
 const fetchWatchlist = async (page = currentPage.value) => {
@@ -31,12 +36,14 @@ const fetchWatchlist = async (page = currentPage.value) => {
     }
 
     const res = await getWatchlist({ ...params, page });
-    watchlist.value = res.data.data.content.map((work: Watchlist) => ({
+    const data = res.data.data;
+    watchlist.value = data.content.map((work: Watchlist) => ({
       ...work,
       isWatchlisted: true,
     }));
+    isWatchlistEmpty.value = data.empty === true;
     currentPage.value = page;
-    totalPages.value = res.data.data.totalPages;
+    totalPages.value = data.totalPages;
   } catch (error) {
     console.error(error);
   }
@@ -89,7 +96,15 @@ onMounted(fetchWatchlist);
           <label for="checkbox-tv">TV</label>
         </div>
       </div>
-      <div class="works-list-container">
+      <div v-if="isWatchlistEmpty" class="empty-watchlist">
+        <p>관심 작품을 모아서 확인해보세요!</p>
+        <div class="btn-box">
+          <button type="button" class="active-btn" @click="goToSearch">
+            작품 검색하기
+          </button>
+        </div>
+      </div>
+      <div v-else class="works-list-container">
         <WorkCard
           v-for="work in watchlist"
           :key="work.workId"
@@ -131,6 +146,14 @@ onMounted(fetchWatchlist);
 .tab-container div.active {
   background: var(--btn-active-bg);
   color: var(--text-inverse);
+}
+
+.watchlist .empty-watchlist {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  margin-top: 30%;
 }
 
 .watchlist .filter-box {
