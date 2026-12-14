@@ -186,8 +186,7 @@ const fetchTrending = async (mediaType: "movie" | "tv") => {
       .map((work: TrendingApiWork) => ({
         ...work,
         isWatchlisted:
-          getWatchlistOverride(work.mediaType, work.workId) ??
-          work.inWatchlist,
+          getWatchlistOverride(work.mediaType, work.workId) ?? work.inWatchlist,
       }));
   } catch (error) {
     console.error("인기작 조회 실패", error);
@@ -205,7 +204,7 @@ onMounted(() => {
   <main v-else class="home">
     <div class="wrap">
       <section class="personalized">
-        <h3 class="title">최근에 어떤 리뷰를 썼을까요?✏</h3>
+        <h3 class="title">최근 작성 리뷰</h3>
         <!-- 로그인 상태 -->
         <div v-if="user" class="frame">
           <div
@@ -226,8 +225,7 @@ onMounted(() => {
                 class="img-box"
                 :class="{
                   holder:
-                    placeholderReviews[item.reviewId] ??
-                    !item.workPosterPath,
+                    placeholderReviews[item.reviewId] ?? !item.workPosterPath,
                 }"
               >
                 <ImagePlaceholder
@@ -268,15 +266,13 @@ onMounted(() => {
       <!-- TODO: ReMine 추천작 -->
       <section class="recommend">
         <div v-if="user" class="remine-recommend-container">
-          <h3 class="title">리뷰를 분석해봤어요 👀</h3>
-          <p class="description">작성하신 리뷰에서 취향을 찾아봤어요.</p>
+          <h3 class="title">나를 위한 작품 추천</h3>
         </div>
       </section>
       <!-- TODO: TMDB 인기작 + 장르로 가져올 수 있는지 -->
       <section class="trending">
         <div class="tmdb-trending-container">
-          <h3 class="title">아직 뭘 볼지 고민이라면? 📽</h3>
-          <p class="description">요즘 사람들이 많이 본 작품을 모아왔어요.</p>
+          <h3 class="title">주간 인기작</h3>
           <div class="tabs">
             <button
               class="tab"
