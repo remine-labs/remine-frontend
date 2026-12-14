@@ -37,17 +37,7 @@ const goToPlaylistDetail = (playlist: Playlist) => {
   });
 };
 
-const handleAddPlaylist = async () => {
-  try {
-    await addPlaylist(playlistUrl.value);
-
-    window.location.reload();
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-onMounted(async () => {
+const fetchPlaylists = async () => {
   try {
     const res = await getPlaylists();
 
@@ -55,7 +45,21 @@ onMounted(async () => {
   } catch (error) {
     console.error(error);
   }
-});
+};
+
+const handleAddPlaylist = async () => {
+  try {
+    await addPlaylist(playlistUrl.value);
+
+    playlistUrl.value = "";
+    isAddPlaylistModalOpen.value = false;
+    await fetchPlaylists();
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+onMounted(fetchPlaylists);
 </script>
 
 <template>
