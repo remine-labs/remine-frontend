@@ -99,7 +99,7 @@ onMounted(() => {
   <main class="discover">
     <div class="wrap">
       <section class="top-tags">
-        <h3>작성하신 리뷰에서 추출한 상위 키워드입니다.</h3>
+        <h3>리뷰에서 확인한 키워드 TOP 3</h3>
         <div class="tags title">
           <span class="tag" v-for="tag in topTags" :key="tag">
             {{ tag }}
@@ -110,13 +110,14 @@ onMounted(() => {
         <p v-if="isLoadingRecommendations">추천 작품을 불러오는 중입니다.</p>
         <p v-else-if="recommendationsError">{{ recommendationsError }}</p>
         <p v-else-if="recommendations.length === 0">
-          리뷰를 작성하면 취향을 더 잘 반영한 다양한 작품을 추천해 드릴게요.
+          아직 취향 분석이 어려워요. 리뷰를 더 작성해볼까요?
         </p>
         <template v-else>
           <div class="works-container movie">
+            <p class="descrition">작품 업데이트: 매일 4AM 진행</p>
             <h4 class="title">영화</h4>
             <p v-if="movieRecommendations.length === 0">
-              현재 해당 미디어에서는 추천드릴 작품을 찾지 못했습니다.
+              해당 미디어에서는 추천할 작품을 찾지 못했습니다.
             </p>
             <div v-else class="works-list-container">
               <WorkCard
@@ -133,7 +134,7 @@ onMounted(() => {
           <div class="works-container tv">
             <h4 class="title">TV</h4>
             <p v-if="tvRecommendations.length === 0">
-              현재 해당 미디어에서는 추천드릴 작품을 찾지 못했습니다.
+              해당 미디어에서는 추천할 작품을 찾지 못했습니다.
             </p>
             <div v-else class="works-list-container">
               <WorkCard
