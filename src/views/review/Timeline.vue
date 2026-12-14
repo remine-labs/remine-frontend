@@ -275,10 +275,6 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
-.timeline .head-box .img-box img:not(.is-placeholder) {
-  margin-top: -10%;
-}
-
 .timeline .head-box .created-date {
   color: var(--text-sub);
 }

@@ -750,10 +750,6 @@ onMounted(() => {
   text-align: center;
 }
 
-.work-detail .actor-list-box .img-box img {
-  margin-top: -7%;
-}
-
 .work-detail .work-info-box,
 .work-detail .actor-list-box .actor-name {
   font-size: var(--font-size-sub);
