@@ -15,6 +15,7 @@ import {
   PhStar,
   PhX,
 } from "@phosphor-icons/vue";
+import Loader from "../../components/Loader.vue";
 import Tooltip from "../../components/Tooltip.vue";
 import ImagePlaceholder from "../../components/ImagePlaceholder.vue";
 import { useHeaderTitle } from "../../composables/useHeaderTitle";
@@ -257,7 +258,7 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="review-detail">
-    <div v-if="isLoading">로딩 중...</div>
+    <Loader v-if="isLoading">리뷰를 확인하고 있습니다.</Loader>
     <div v-else-if="!review && (errorMessage || pollingMessage)">
       <p>{{ errorMessage || pollingMessage }}</p>
       <button class="active-btn" @click="startPolling()">다시 조회</button>

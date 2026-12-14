@@ -7,6 +7,7 @@ import { addWatchlist, deleteWatchlist } from "../api/watchlist";
 import { getMyReviewByWork } from "../api/review";
 import { useHeaderTitle } from "../composables/useHeaderTitle";
 import ImagePlaceholder from "../components/ImagePlaceholder.vue";
+import Loader from "../components/Loader.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -334,7 +335,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="work-detail">
+  <Loader v-if="loading">작품 정보를 확인하고 있습니다.</Loader>
+  <main v-else class="work-detail">
     <div class="work-bg-box relative">
       <div
         class="img-box add-overlay"

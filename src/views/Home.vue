@@ -41,6 +41,8 @@ interface TrendingApiWork extends Omit<TrendingWork, "isWatchlisted"> {
 }
 
 const trendingWorks = ref<TrendingWork[]>([]);
+const isLoadingTrending = ref(false);
+let trendingRequestId = 0;
 
 const isLoadingHome = ref(true);
 const loading = ref(false);
@@ -179,8 +181,14 @@ const fetchTimeline = async () => {
 };
 
 const fetchTrending = async (mediaType: "movie" | "tv") => {
+  const requestId = ++trendingRequestId;
+  activeTab.value = mediaType;
+  isLoadingTrending.value = true;
+
   try {
     const res = await api.get(`/api/tmdb/contents/trending/${mediaType}`);
+    if (requestId !== trendingRequestId) return;
+
     trendingWorks.value = res.data.data.results
       .slice(0, 8)
       .map((work: TrendingApiWork) => ({
@@ -189,8 +197,14 @@ const fetchTrending = async (mediaType: "movie" | "tv") => {
           getWatchlistOverride(work.mediaType, work.workId) ?? work.inWatchlist,
       }));
   } catch (error) {
+    if (requestId !== trendingRequestId) return;
+
     console.error("인기작 조회 실패", error);
     trendingWorks.value = [];
+  } finally {
+    if (requestId === trendingRequestId) {
+      isLoadingTrending.value = false;
+    }
   }
 };
 
@@ -277,25 +291,23 @@ onMounted(() => {
             <button
               class="tab"
               :class="{ active: activeTab === 'movie' }"
-              @click="
-                activeTab = 'movie';
-                fetchTrending('movie');
-              "
+              @click="fetchTrending('movie')"
             >
               영화
             </button>
             <button
               class="tab"
               :class="{ active: activeTab === 'tv' }"
-              @click="
-                activeTab = 'tv';
-                fetchTrending('tv');
-              "
+              @click="fetchTrending('tv')"
             >
               TV
             </button>
           </div>
-          <div class="works-list-container">
+          <!-- TODO: loader 스타일 -->
+          <Loader v-if="isLoadingTrending" class="trending-loader">
+            주간 인기작을 불러오고 있어요.
+          </Loader>
+          <div v-else class="works-list-container">
             <WorkCard
               v-for="work in trendingWorks.slice(0, 8)"
               :key="work.workId"
